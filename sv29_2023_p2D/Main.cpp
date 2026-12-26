@@ -206,7 +206,7 @@ void mouseCallback(GLFWwindow* window, int button, int action, int mods) {
         double mouseX, mouseY;
         glfwGetCursorPos(window, &mouseX, &mouseY);
         int width, height;
-        glfwGetFramebufferSize(window, &width, &height);
+        glfwGetWindowSize(window, &width, &height);
         int viewportWidth = width;
         int viewportHeight = width;
         int viewportX = 0;
@@ -223,7 +223,7 @@ void mouseCallback(GLFWwindow* window, int button, int action, int mods) {
 
             float clickRadius = 0.035f;
 
-            if (abs(glX - carX) <= clickRadius && abs(glY - carY) <= clickRadius) {
+            if (std::abs(glX - carX) <= clickRadius && std::abs(glY - carY) <= clickRadius) {
 
                 // 1. Stanje vezivanja pojaseva pre vožnje
                 if (currentState == WAITING_FOR_BOARDING) {
