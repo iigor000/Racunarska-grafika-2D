@@ -1,7 +1,9 @@
-﻿#include <GL/glew.h>
+#include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
 #include <iostream>
+#include <cmath>
+#include <cstdlib>
 #include <numbers>
 #include "Util.h"
 #include <string>
@@ -679,7 +681,13 @@ void drawClouds(unsigned int shader, unsigned int cloudVAO) {
 int main()
 {
     // Inicijalizacija GLFW i postavljanje na verziju 3 sa programabilnim pajplajnom
-    glfwInit();
+#ifdef __linux__
+    // Arch/CachyOS libGLEW koristi GLX, pa na Wayland sesiji biramo X11/XWayland
+    if (glfwPlatformSupported(GLFW_PLATFORM_X11)) {
+        glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
+    }
+#endif
+    if (!glfwInit()) return endProgram("GLFW nije uspeo da se inicijalizuje.");
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -694,7 +702,12 @@ int main()
     glfwMakeContextCurrent(window);
 
     // Inicijalizacija GLEW
-    if (glewInit() != GLEW_OK) return endProgram("GLEW nije uspeo da se inicijalizuje.");
+    glewExperimental = GL_TRUE;
+    GLenum glewErr = glewInit();
+    if (glewErr != GLEW_OK) {
+        return endProgram(std::string("GLEW nije uspeo da se inicijalizuje: ") +
+            reinterpret_cast<const char*>(glewGetErrorString(glewErr)));
+    }
 
     unsigned int basicShader = createShader("basic.vert", "basic.frag");
     glUseProgram(basicShader);

@@ -1,4 +1,4 @@
-#include "Util.h";
+#include "Util.h"
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
@@ -48,7 +48,7 @@ unsigned int compileShader(GLenum type, const char* source)
         else if (type == GL_FRAGMENT_SHADER)
             printf("FRAGMENT");
         printf(" sejder ima gresku! Greska: \n");
-        printf(infoLog);
+        printf("%s", infoLog);
     }
     return shader;
 }
@@ -77,7 +77,7 @@ unsigned int createShader(const char* vsSource, const char* fsSource)
     glGetProgramiv(program, GL_VALIDATE_STATUS, &success); //Slicno kao za sejdere
     if (success == GL_FALSE)
     {
-        glGetShaderInfoLog(program, 512, NULL, infoLog);
+        glGetProgramInfoLog(program, 512, NULL, infoLog);
         std::cout << "Objedinjeni sejder ima gresku! Greska: \n";
         std::cout << infoLog << std::endl;
     }
@@ -149,6 +149,6 @@ GLFWcursor* loadImageToCursor(const char* filePath) {
     else {
         std::cout << "Kursor nije ucitan! Putanja kursora: " << filePath << std::endl;
         stbi_image_free(ImageData);
-
+        return nullptr;
     }
 }
